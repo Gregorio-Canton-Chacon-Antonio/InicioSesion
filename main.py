@@ -1,52 +1,24 @@
 import flet as ft
 
 def main(page: ft.Page):
-    page.title = "Inicio de Sesión 2000s"
-    page.bgcolor = "#C0C0C0"  
-    page.window_width = 400
-    page.window_height = 300
+    page.title = "Inicio de Sesión"
+    page.vertical_alignment = ft.MainAxisAlignment.CENTER
+    page.horizontal_alignment = ft.CrossAxisAlignment.CENTER
 
-    titulo = ft.Text(
-        "Bienvenido",
-        size=24,
-        weight="bold",
-        color="blue",
-        bgcolor="yellow",
-        text_align="center"
-    )
-
-    usuario = ft.TextField(
-        label="Usuario",
-        bgcolor="white",
-        border_color="blue",
-        width=300
-    )
-
-    contraseña = ft.TextField(
-        label="Contraseña",
-        password=True,
-        bgcolor="white",
-        border_color="blue",
-        width=300
-    )
-
-    boton = ft.ElevatedButton(
-        "Iniciar Sesión",
-        bgcolor="navy",
-        color="white"
-    )
+    usuario = ft.TextField(label="Usuario", width=250)
+    contrasena = ft.TextField(label="Contraseña", password=True, can_reveal_password=True, width=250)
+    boton_login = ft.ElevatedButton(content=ft.Text("Iniciar sesion"))
 
     page.add(
         ft.Column(
             [
-                titulo,
+                ft.Text("Iniciar Sesion", size=24, weight=ft.FontWeight.BOLD),
                 usuario,
-                contraseña,
-                boton
+                contrasena,
+                boton_login,
             ],
-            alignment="center",
-            horizontal_alignment="center",
-            spacing=20
+            alignment=ft.MainAxisAlignment.CENTER,
+            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
         )
     )
 
